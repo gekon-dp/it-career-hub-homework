@@ -1,28 +1,30 @@
 import { useForm } from "react-hook-form";
+
 function RegistrationForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty, isValid },
   } = useForm();
-  const registration = (data) => {
-    console.log("Registred!");
-    console.log(data);
-  };
-
   return (
-    <form onSubmit={handleSubmit(registration)}>
+    <form style={{ maxWidth: "120px" }}>
+      <label htmlFor="name">Name: </label>
+      <input
+        id="name"
+        placeholder="Name"
+        {...register("name", { required: true })}
+      />
+      <label htmlFor="lastname">Last Name: </label>
+      <input
+        id="lastname"
+        placeholder="Name"
+        {...register("lastname", { required: true })}
+      />
+
       <div>
-        <label> User name: </label>
-        <input
-          type="text"
-          {...register("username", {
-            required: { value: true, message: "User name is required!" },
-          })}
-        />
-        {errors.username && <p>{errors.username.message}</p>}
+        <p>{isDirty ? "Changes have been true" : "No changes yet"}</p>
+        <p>{isValid ? "Form is valid" : "Form is invalid"}</p>
       </div>
-      <button type="submit">Register</button>
     </form>
   );
 }
