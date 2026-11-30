@@ -9,31 +9,38 @@ function UserProfile() {
   // Состояние user: хранит объект с данными пользователя.
   // Пока ответ с сервера не пришёл, значение равно null.
   const [user, setUser] = useState(null);
+  // Счётчик запросов. Первая загрузка идёт при монтировании (0),
+  // каждая кнопка увеличивает его и запускает новый запрос в эффекте.
+  const [requestId, setRequestId] = useState(0);
 
-  // Асинхронная функция для загрузки случайного пользователя
-  const fetchUser = async () => {
-    try {
-      // Сбрасываем user в null перед новым запросом, чтобы показать надпись "Loading..."
-      setUser(null);
-
-      // Отправляем GET-запрос на актуальный адрес API и ждём результат
-      const response = await axios.get("https://randomuser.me/api/");
-
-      // В актуальном API (v1.4) данные пользователя находятся в первом элементе массива results
-      const userData = response.data.results[0];
-
-      // Записываем объект пользователя в состояние — React автоматически обновит интерфейс
-      setUser(userData);
-    } catch (error) {
-      // Если возникла ошибка сети или сервера, выводим её в консоль браузера
-      console.error("Ошибка при загрузке пользователя:", error);
-    }
-  };
-
-  // Хук useEffect с пустым массивом зависимостей [] срабатывает один раз при монтировании компонента
+  // Хук useEffect запрашивает пользователя при монтировании и при каждом новом requestId.
+  // setUser вызывается в колбэке ответа API, а не синхронно в теле эффекта.
   useEffect(() => {
-    fetchUser();
-  }, []);
+    let ignore = false;
+
+    axios
+      .get("https://randomuser.me/api/")
+      .then((response) => {
+        // В актуальном API (v1.4) данные пользователя находятся в первом элементе массива results
+        if (!ignore) {
+          setUser(response.data.results[0]);
+        }
+      })
+      .catch((error) => {
+        // Если возникла ошибка сети или сервера, выводим её в консоль браузера
+        console.error("Ошибка при загрузке пользователя:", error);
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [requestId]);
+
+  // Сбрасываем карточку в состояние загрузки и запрашиваем нового пользователя
+  const loadNewUser = () => {
+    setUser(null);
+    setRequestId((currentId) => currentId + 1);
+  };
 
   // Условный рендеринг: пока user === null (данные ещё загружаются), показываем индикатор загрузки
   if (!user) {
@@ -74,7 +81,7 @@ function UserProfile() {
       </div>
 
       {/* Кнопка загрузки нового случайного пользователя */}
-      <button type="button" onClick={fetchUser} className={styles.button}>
+      <button type="button" onClick={loadNewUser} className={styles.button}>
         Load New User
       </button>
     </div>
