@@ -1,0 +1,199 @@
+.selectorWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Сцена */
+.stageContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.stageArc {
+  width: 80%;
+  height: 25px;
+  border-top: 3px solid #6366f1;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -15px 20px rgba(99, 102, 241, 0.45);
+}
+
+.stageLabel {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #64748b;
+}
+
+/* Кнопки-кресла */
+.seatsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.seatBtn {
+  width: 48px;
+  height: 46px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background-color: #334155;
+  border: 1px solid #475569;
+  border-bottom: 4px solid #1e293b;
+  border-radius: 10px 10px 6px 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.seatBtn:hover {
+  background-color: #475569;
+  transform: translateY(-3px);
+}
+
+.seatBtn:active {
+  transform: translateY(0);
+}
+
+.selected {
+  color: #052e16;
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  border-color: #6ee7b7;
+  border-bottom-color: #047857;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+.selected:hover {
+  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+}
+
+/* Легенда */
+.legend {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendBox {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.availableBox {
+  background-color: #334155;
+  border: 1px solid #475569;
+}
+
+.selectedBox {
+  background-color: #10b981;
+}
+
+/* Итоговая строка */
+.summary {
+  width: 100%;
+  padding: 14px 18px;
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+}
+
+.summaryLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #34d399;
+  background-color: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 6px;
+}
+
+.emptyText {
+  font-size: 13px;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Контейнер для тегов и кнопки сброса */
+.summaryActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Аккуратная кнопка сброса в красноватых тонах */
+.resetBtn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fda4af;
+  background-color: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.resetBtn:hover {
+  color: #ffffff;
+  background-color: #e11d48;
+  border-color: #e11d48;
+}
+
+.resetBtn:active {
+  transform: scale(0.95);
+}
+
+/* Стиль для занятых (недоступных) мест */
+.booked {
+  color: #475569;
+  background-color: rgba(15, 23, 42, 0.5);
+  border: 1px dashed #334155;
+  border-bottom: 4px solid #0f172a;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Отключаем анимацию подъёма при наведении на занятое место */
+.booked:hover {
+  background-color: rgba(15, 23, 42, 0.5);
+  transform: none;
+}
+
+/* Квадратик «Занято» в легенде */
+.bookedBox {
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px dashed #475569;
+}
