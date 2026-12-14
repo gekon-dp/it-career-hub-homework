@@ -18,3 +18,10 @@ export const resetAction = () => {
     // payload: null,
   };
 };
+
+export const saveUserNameAction = (username) => {
+  return {
+    type: "SAVE_USERNAME",
+    payload: username,
+  };
+};

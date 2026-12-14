@@ -1,8 +1,16 @@
 const initialState = {
   count: 0,
+  username: "John Doe",
 };
 
-const counterReducer = (state = initialState, action) => {
+export const counterReducer = (state = initialState, action) => {
+  if (action.type === "SAVE_USERNAME") {
+    return {
+      ...state,
+      username: action.payload,
+    };
+  }
+
   if (action.type === "INCREMENT") {
     return {
       ...state,
