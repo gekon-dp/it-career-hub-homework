@@ -19,7 +19,6 @@ function App() {
       <br />
       <br />
       <br />
-      <br />
       <div>
         <input
           type="text"
