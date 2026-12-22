@@ -1,0 +1,49 @@
+.app-container {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 24px;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  margin: 0 0 20px;
+  font-size: 24px;
+  color: #111827;
+}
+
+.text-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.text-input:focus {
+  border-color: #2563eb;
+}
+
+.values-box {
+  background-color: #f9fafb;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.value-text {
+  margin: 8px 0;
+  font-size: 16px;
+  color: #374151;
+}
