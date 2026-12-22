@@ -1,0 +1,13 @@
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# SQLite temporary files
+/data.sqlite-journal
+/data.sqlite-shm
+/data.sqlite-wal
