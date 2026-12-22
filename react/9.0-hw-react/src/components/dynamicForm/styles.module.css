@@ -1,0 +1,63 @@
+.form {
+  max-width: 380px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-weight: bold;
+  font-size: 16px;
+  color: #000000;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.input {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 1px #000000;
+}
+
+.error {
+  color: #d93025;
+  font-size: 13px;
+  font-family: sans-serif;
+}
+
+.button {
+  margin-top: 6px;
+  padding: 12px;
+  background-color: #007bff;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: sans-serif;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: #0069d9;
+}
+
+.button:active {
+  background-color: #005cbf;
+}
