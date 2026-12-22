@@ -1,0 +1,57 @@
+.container {
+  padding: 20px 0;
+}
+
+.heading {
+  font-size: 28px;
+  color: #1f2937;
+  margin-bottom: 24px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.cardTitle {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.link {
+  color: #111827;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: #2563eb;
+}
+
+.summary {
+  color: #4b5563;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.readMore {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.readMore:hover {
+  text-decoration: underline;
+}
